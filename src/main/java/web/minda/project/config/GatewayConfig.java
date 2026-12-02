@@ -23,6 +23,9 @@ public class GatewayConfig {
 
     @Value("${gateway.portfolio.url}")
     private String portfolioServiceUrl;
+    
+    @Value("${gateway.test.url}")
+    private String testServiceUrl;
 
 
     // ================= CORS =================
@@ -33,8 +36,11 @@ public class GatewayConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(List.of(
-                "http://localhost:8081"
-        ));
+        	    "https://nextgeniot.co.in",
+        	    "https://www.nextgeniot.co.in",
+        	    "http://localhost:8081",
+        	    "http://localhost:8090"
+        	));
 
         config.setAllowedMethods(List.of(
                 "GET",
@@ -66,6 +72,21 @@ public class GatewayConfig {
                 .route(
                         path("/portfolio/**")
                                 .or(path("/deepak-portfolio/**")),
+                        http()
+                )
+                .before(uri(portfolioServiceUrl))
+                .build();
+    }
+    
+    
+    // ================= portfolio SERVICE =================
+
+    @Bean
+    public RouterFunction<ServerResponse> testServiceRoute() {
+
+        return route("test-service")
+                .route(
+                        path("/test/**"),
                         http()
                 )
                 .before(uri(portfolioServiceUrl))
