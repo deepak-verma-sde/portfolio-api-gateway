@@ -9,6 +9,9 @@ env:
   IMAGE_NAME: portfolio-api-gateway:1.0
   CONTAINER_NAME: portfolio-api-gateway
   DOCKER_NETWORK: db-network
+  PORTFOLIO_SERVICE_URL: http://portfolio-service:8091
+  TEST_SERVICE_URL: http://test-service:8098
+
   HOST_PORT: 8090
 
 jobs:
@@ -59,7 +62,10 @@ jobs:
             docker run -d --name ${{ env.CONTAINER_NAME }} \
             --restart unless-stopped \
             --network ${{ env.DOCKER_NETWORK }} \
-            -p ${{ env.HOST_PORT }}:${{ env.HOST_PORT }} ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}
+            -p ${{ env.HOST_PORT }}:${{ env.HOST_PORT }} \
+            -e PORTFOLIO_SERVICE_URL=${{ env.PORTFOLIO_SERVICE_URL }}
+            -e TEST_SERVICE_URL=${{ env.TEST_SERVICE_URL }}
+            ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}
             
             docker image prune -f
 
