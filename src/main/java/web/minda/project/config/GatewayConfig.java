@@ -82,14 +82,14 @@ public class GatewayConfig {
     // ================= portfolio SERVICE =================
 
     @Bean
-    public RouterFunction<ServerResponse> testServiceRoute() {
+    public RouterFunction<ServerResponse> ServiceRoute() {
 
         return route("test-service")
                 .route(
                         path("/test/**"),
                         http()
                 )
-                .before(uri(portfolioServiceUrl))
+                .before(uri(testServiceUrl))
                 .build();
     }
 
