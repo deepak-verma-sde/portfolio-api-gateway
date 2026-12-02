@@ -8,6 +8,7 @@ on:
 env:
   IMAGE_NAME: portfolio-api-gateway:1.0
   CONTAINER_NAME: portfolio-api-gateway
+  DOCKER_NETWORK: db-network
   HOST_PORT: 8090
 
 jobs:
@@ -48,9 +49,15 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             docker pull ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}
+
             docker stop ${{ env.CONTAINER_NAME }} || true
+
             docker rm ${{ env.CONTAINER_NAME }} || true
+
+            docker network inspect ${{ env.DOCKER_NETWORK }} >/dev/null 2>&1 || docker network create ${{ env.DOCKER_NETWORK }}
+
             docker run -d --name ${{ env.CONTAINER_NAME }} -p ${{ env.HOST_PORT }}:${{ env.HOST_PORT }} ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}
+            
             docker image prune -f
 
 
