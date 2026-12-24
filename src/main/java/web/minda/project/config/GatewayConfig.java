@@ -26,6 +26,9 @@ public class GatewayConfig {
     
     @Value("${gateway.test.url}")
     private String testServiceUrl;
+    
+    @Value("${ecommerce.service.url}")
+    private String ecommerceServiceUrl;
 
 
     // ================= CORS =================
@@ -75,6 +78,20 @@ public class GatewayConfig {
                         http()
                 )
                 .before(uri(portfolioServiceUrl))
+                .build();
+    }
+    
+    // ================= ecommerce SERVICE =================
+
+    @Bean
+    public RouterFunction<ServerResponse> ecommerceServiceRoute() {
+
+        return route("ecommerce-service")
+                .route(
+                        path("/**"),
+                        http()
+                )
+                .before(uri(ecommerceServiceUrl))
                 .build();
     }
     

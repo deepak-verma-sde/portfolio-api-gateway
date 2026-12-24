@@ -11,6 +11,7 @@ env:
   DOCKER_NETWORK: db-network
   PORTFOLIO_SERVICE_URL: http://portfolio-service:8091
   TEST_SERVICE_URL: http://test-service:8098
+  ECOMMERCE_SERVICE_URL: http://ecommerce-service:8092
 
   HOST_PORT: 8090
 
@@ -65,6 +66,7 @@ jobs:
             -p ${{ env.HOST_PORT }}:${{ env.HOST_PORT }} \
             -e PORTFOLIO_SERVICE_URL=${{ env.PORTFOLIO_SERVICE_URL }} \
             -e TEST_SERVICE_URL=${{ env.TEST_SERVICE_URL }} \
+            -e ECOMMERCE_SERVICE_URL=${{ env.ECOMMERCE_SERVICE_URL }} \
             ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}
             
             docker image prune -f
