@@ -39,8 +39,8 @@ public class GatewayConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(List.of(
-        	    "https://nextgeniot.co.in",
-        	    "https://www.nextgeniot.co.in",
+        	    "http://nextgeniot.co.in",
+        	    "http://www.nextgeniot.co.in",
         	    "http://localhost:8081",
         	    "http://localhost:8090"
         	));
