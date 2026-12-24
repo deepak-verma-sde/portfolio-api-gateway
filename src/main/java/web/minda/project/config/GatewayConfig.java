@@ -92,16 +92,9 @@ public class GatewayConfig {
                         http()
                 )
                 .before(uri(ecommerceServiceUrl))
-                .filter((request, next) -> {
-                    var forwardedRequest = org.springframework.web.servlet.function.ServerRequest.from(request)
-                            .header("X-Forwarded-Host", request.headers().firstHeader("Host"))
-                            .header("X-Forwarded-Proto", request.uri().getScheme())
-                            .build();
-
-                    return next.handle(forwardedRequest);
-                })
                 .build();
     }
+    
     
     // ================= portfolio SERVICE =================
 
